@@ -501,3 +501,17 @@ details.has-hint { border: 1.5px solid var(--brand); }
 .area-status { display: block; margin-top: 6px; font-size: .9rem; font-weight: 600; color: var(--text); }
 .area-status .badge { margin-left: 4px; vertical-align: 1px; }
 details.has-hint > summary { color: var(--text); }
+/* 실습 유형 안내: 단계별로 같은 모양 */
+.tg-node { margin-top: 12px; }
+.tg-head b { font-weight: 800; }
+.tg-head span { font-weight: 500; color: var(--muted); margin-left: 4px; }
+.tg-l1 { font-size: 1.08rem; color: var(--brand); padding-top: 12px; border-top: 1px solid var(--line); }
+.tg-l2 { font-size: 1rem; color: var(--text); }
+.tg-l3 { font-size: .95rem; color: var(--text); }
+.tg-n1 > .tg-body { margin-top: 6px; }
+.tg-n2 { margin-left: 4px; padding-left: 12px; border-left: 3px solid #e7d6dc; }
+.tg-item { margin-top: 10px; padding-left: 12px; border-left: 2px solid var(--line); }
+.tg-work { margin: 4px 0 2px; font-weight: 700; font-size: .92rem; color: var(--text); }
+.tg-desc { margin: 2px 0; font-size: .92rem; color: var(--text); }
+.tg-inst { margin: 4px 0 0; font-size: .86rem; color: var(--muted); }
+.tg-body .caution { font-size: .86rem; }
