@@ -144,7 +144,7 @@ export const TYPE_TREE = [
     desc: '학과 협약 기관',
     children: [
       { title: '유형 1-1', desc: '강의참관 + 모의수업', types: ['1-1a', '1-1b', '1-1c'] },
-      { title: '유형 1-2', desc: '국외, 강의실습', types: ['1-2'] },
+      { title: '유형 1-2', desc: '강의참관 + 강의실습', types: ['1-2'] },
     ],
   },
   { title: '유형 2', desc: '국내외 기관 직접 섭외', types: ['2'] },
