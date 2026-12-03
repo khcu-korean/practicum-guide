@@ -4,7 +4,14 @@
 
 > “나에게 해당하는 정보만 보여 주고, 지금 무엇을 언제까지 어떻게 해야 하는지 알려 주는 앱”
 
-- 접속 주소: https://khcu-korean.github.io/practicum-guide/
+- 접속 주소 (두 앱)
+  - 통합 앱 (수강 자격 + 유형 추천 + 과제 수행 + FAQ): https://khcu-korean.github.io/practicum-guide/
+  - 신청 길잡이 (수강 자격 + 유형 추천 + FAQ): https://khcu-korean.github.io/practicum-guide/check/
+- 두 앱은 같은 파일(`js/`, `css/`, `icons/`)을 함께 씁니다. **한 번 고치면 두 앱에 모두 반영**됩니다.
+  - 신청 길잡이만의 파일은 `check/index.html`(앱 종류 표시 `data-edition="apply"`)과 `check/manifest.json` 두 개뿐입니다.
+  - 한 앱에만 다르게 보여야 하는 부분은 `js/config.js`의 `isApplyEdition()`으로 나눕니다. (예: 앱 이름, 3번 메뉴 숨김)
+  - 같은 사이트라 학생 기록(이 기기 브라우저)이 두 앱에서 이어집니다.
+- 시범 링크(복사본, 통합 앱만): https://khcu-korean.github.io/practicum-guide/pilot/ → `scripts/make_pilot.sh`로 다시 만듭니다.
 - 저장소: https://github.com/khcu-korean/practicum-guide
 
 ## 1. 내용 추가할 파일
