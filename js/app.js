@@ -1,6 +1,6 @@
 // 앱 시작점: 화면 전환(라우터), 공통 레이아웃, 로그인 확인
-import { CONFIG, getSemester, isServerMode } from './config.js';
-import { MENUS, SUBSTEPS, stepOf, isSubstep } from './steps.js';
+import { CONFIG, getSemester, isServerMode, isApplyEdition, asset } from './config.js';
+import { MENUS, SUBSTEPS, FLOW, stepOf, isSubstep } from './steps.js';
 import { initStore, subscribe, getUser, planSemesterId, update } from './store.js';
 import { upcoming } from './selectors.js';
 import { notifyDueTasks } from './notify.js';
@@ -33,6 +33,8 @@ const ROUTES = {
   settings,
   faq,
 };
+// 신청 길잡이: 과제 수행(STEP 3) 화면은 열지 않음
+if (isApplyEdition()) ['practice', 'assign', 'timeline', 'task', 'progress', 'complete'].forEach((k) => delete ROUTES[k]);
 
 const app = document.getElementById('app');
 let current = null;
@@ -44,7 +46,7 @@ function parseHash() {
 
 const brandHTML = () =>
   CONFIG.school.logo
-    ? `<img class="logo" src="${esc(CONFIG.school.logo)}" alt="${esc(CONFIG.school.name)}" /><span class="dept">${esc(CONFIG.school.dept)}</span>`
+    ? `<img class="logo" src="${esc(asset(CONFIG.school.logo))}" alt="${esc(CONFIG.school.name)}" /><span class="dept">${esc(CONFIG.school.dept)}</span>`
     : `<span class="mark" aria-hidden="true">${esc(CONFIG.school.mark)}</span><span>${esc(CONFIG.school.name)}<small>${esc(CONFIG.school.dept)}</small></span>`;
 
 function stepNav(path) {
@@ -61,7 +63,7 @@ function stepNav(path) {
 
 // 3. 실습 유형별 과제 수행 안의 하위 메뉴 (가 ~ 라)
 function subNav(path) {
-  if (!isSubstep(path) && path !== 'practice') return '';
+  if (isApplyEdition() || (!isSubstep(path) && path !== 'practice')) return '';
   const active = path === 'task' ? 'timeline' : path;
   return `<nav class="subnav" aria-label="실습 유형별 과제 수행"><div class="subnav-in">
     ${SUBSTEPS.map(
@@ -71,7 +73,7 @@ function subNav(path) {
 }
 
 function prevNext(path) {
-  const FLOW_ = [MENUS[0], MENUS[1], ...SUBSTEPS];
+  const FLOW_ = FLOW;
   const st = stepOf(path);
   if (!st) return '';
   const i = FLOW_.indexOf(st);
@@ -87,7 +89,7 @@ function prevNext(path) {
 }
 
 function layout(view, path, body) {
-  const soon = upcoming(CONFIG.urgentDays);
+  const soon = isApplyEdition() ? [] : upcoming(CONFIG.urgentDays);
   return `
   ${CONFIG.pilot ? '<div class="pilot-band">시범 운영 중인 미리보기입니다. 내용과 주소는 바뀔 수 있습니다.</div>' : ''}
   <header class="band">
@@ -156,8 +158,8 @@ async function start() {
   });
   subscribe(() => render(false));
   render();
-  notifyDueTasks();
-  if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' }).catch(() => {});
+  if (!isApplyEdition()) notifyDueTasks();
+  if ('serviceWorker' in navigator) navigator.serviceWorker.register(asset('sw.js'), { updateViaCache: 'none' }).catch(() => {});
 }
 
 start();

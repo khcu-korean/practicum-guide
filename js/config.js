@@ -49,6 +49,22 @@ export const CONFIG = {
   },
 };
 
+// ---------------------------------------------------------------
+// 앱 종류 (같은 파일을 두 앱이 함께 씁니다. 한 번 고치면 두 앱에 모두 반영)
+//  - full : 통합 앱 (수강 자격 + 유형 추천 + 과제 수행)  → /practicum-guide/
+//  - apply: 신청 길잡이 (수강 자격 + 유형 추천 + FAQ)     → /practicum-guide/check/
+//  check/index.html 의 <html data-edition="apply"> 로 정해집니다.
+// ---------------------------------------------------------------
+export const EDITION = (typeof document !== 'undefined' && document.documentElement.dataset.edition) || 'full';
+export const isApplyEdition = () => EDITION === 'apply';
+if (isApplyEdition()) {
+  CONFIG.appName = '한국어교육현장실습 신청 길잡이';
+  CONFIG.subtitle = '실습 수강 자격 점검과 실습 유형 추천';
+}
+
+/** 사이트 기준 경로(예: 'icons/khcu-logo.png')를 어느 입구에서 열어도 맞는 주소로 */
+export const asset = (p) => new URL(`../${p}`, import.meta.url).href;
+
 export const isServerMode = () => Boolean(CONFIG.supabase.url && CONFIG.supabase.anonKey);
 
 export const selectableSemesters = () => CONFIG.semesters.filter((s) => s.selectable);

@@ -2,7 +2,7 @@
 import { DIAGNOSIS_QUESTIONS as Q, PRACTICUM_TYPES, DIAGNOSIS_INTRO, recommend, getType, VACATION_NOTE, takeHalf, SEASON_LABEL, seasonOf, ATTR_LABELS, windowsIn, monthsFor, fmtWindows } from '../data/types.js';
 import { sem, update, semesterId } from '../store.js';
 import { esc, toast } from '../utils.js';
-import { getSemester } from '../config.js';
+import { getSemester, isApplyEdition } from '../config.js';
 import { typeGuideHTML, cautionsHTML, applicationNoticeHTML } from './typeGuide.js';
 
 const visible = (q, a) =>
@@ -95,12 +95,12 @@ function resultHTML(a) {
     ${ok ? applicationNoticeHTML({ selfApply: r.kind === 'self' }) : ''}
     <p class="tiny muted">※ 추천 결과는 기관 선택을 돕기 위한 참고 자료입니다.</p>
   </section>
-  <section class="card next">
+  ${isApplyEdition() ? '' : `<section class="card next">
     <p class="muted">확정 명단이 발표되면</p>
     <h2>STEP 3-가. 확정된 실습 유형 및 실습 기관을 입력하세요</h2>
     <p class="tiny">입력한 유형에 맞춰 유형별 과제 타임라인이 만들어집니다.</p>
     <a class="btn primary" href="#/assign">확정된 실습 유형·기관 입력하기 →</a>
-  </section>`;
+  </section>`}`;
 }
 
 export default {

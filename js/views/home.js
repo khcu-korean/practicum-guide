@@ -32,7 +32,7 @@ export default {
       <p>${esc(CONFIG.subtitle)}</p>
     </section>
 
-    <nav class="tile-grid" aria-label="메뉴">
+    <nav class="tile-grid${tiles.length % 2 ? ' odd' : ''}" aria-label="메뉴">
       ${tiles
         .map(
           (t) => `<a class="tile" href="#/${t.href}">

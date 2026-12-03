@@ -1,7 +1,7 @@
 // 마감 알림
 // 현재: 앱 접속 시 D-7/D-3/D-1 과업을 브라우저(휴대폰) 알림으로 표시 (하루 1회)
 // 추후: 서버(Supabase Edge Function + 예약 실행)에서 Web Push 또는 이메일 발송으로 확장
-import { CONFIG } from './config.js';
+import { CONFIG, asset } from './config.js';
 import { upcoming } from './selectors.js';
 import { ddayLabel, todayISO } from './utils.js';
 
@@ -28,7 +28,7 @@ export async function notifyDueTasks() {
   if (!targets.length) return;
   const body = targets.map((t) => `[${ddayLabel(t.left)}] ${t.task.title}`).join('\n');
   const reg = await navigator.serviceWorker?.getRegistration();
-  const opts = { body, icon: 'icons/icon.svg', tag: 'due' };
+  const opts = { body, icon: asset('icons/icon.svg'), tag: 'due' };
   if (reg) reg.showNotification('마감 임박 과업이 있어요', opts);
   else new Notification('마감 임박 과업이 있어요', opts);
   localStorage.setItem(key, '1');
