@@ -486,3 +486,5 @@ section.q.retry { box-shadow: 0 0 0 2px var(--brand); }
 /* 바둑판 칸이 홀수일 때 마지막 칸은 한 줄 전체 (휴대폰) */
 @media (max-width: 819px) { .tile-grid.odd .tile:last-child { grid-column: 1 / -1; min-height: 0; } }
 @media (min-width: 820px) { .tile-grid.odd { grid-template-columns: repeat(3, 1fr); } }
+.type-group-title { margin: 14px 0 4px; font-size: 1rem; }
+.type-list.nested { margin-left: 10px; padding-left: 10px; border-left: 3px solid var(--line, #e5e0da); }

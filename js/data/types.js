@@ -15,15 +15,15 @@ export const GLOSSARY = [
   },
   {
     term: '모의수업',
-    definition: '담당 교수가 참관하는 가운데, 수강생이 한국어 학습자나 동료 수강생을 대상으로 직접 수업을 진행하는 활동입니다. 오프라인 진행이 원칙이며, 해외에 거주하는 학우는 온라인으로 참여할 수 있습니다. 실습 유형에 따라 모의수업(유형 1·1-1·1-2·3) 또는 강의실습(유형 2·2-1) 중 한 가지에 참여합니다.',
+    definition: '담당 교수가 참관하는 가운데, 수강생이 한국어 학습자나 동료 수강생을 대상으로 직접 수업을 진행하는 활동입니다. 오프라인 진행이 원칙이며, 해외에 거주하는 학우는 온라인으로 참여할 수 있습니다. 실습 유형에 따라 모의수업(유형 1-1·3) 또는 강의실습(유형 1-2·2) 중 한 가지에 참여합니다.',
   },
   {
     term: '강의실습',
-    definition: '실습 기관에서 한국어를 배우고 있는 학습자를 대상으로 실습생이 직접 한 차시 수업을 하는 활동입니다. 실습 유형에 따라 모의수업(유형 1·1-1·1-2·3) 또는 강의실습(유형 2·2-1) 중 한 가지에 참여합니다.',
+    definition: '실습 기관에서 한국어를 배우고 있는 학습자를 대상으로 실습생이 직접 한 차시 수업을 하는 활동입니다. 실습 유형에 따라 모의수업(유형 1-1·3) 또는 강의실습(유형 1-2·2) 중 한 가지에 참여합니다.',
   },
 ];
 
-// 유형 1 · 1-1 · 1-2 · 2-1의 지정 기관 (진단 문항, 유형 설명, 확정 기관 입력, 타임라인에서 함께 사용)
+// 유형 1-1 · 1-2의 학과 협력 기관 (진단 문항, 유형 설명, 확정 기관 입력, 타임라인에서 함께 사용)
 // - location: 소재지
 // - mode: 참관 방식 ('offline' 전면 오프라인 / 'mixed' 오프라인 + 온라인)
 // - days: 참관 요일 ('weekday' 평일 / 'weekend' 주말)
@@ -31,48 +31,48 @@ export const GLOSSARY = [
 // - method: 참관 방식 설명,  schedule: 참관 시간 구성,  note: 참고 사항
 // ※ 달 구분: 1학기 수강생은 동계 방학(1~2월)·학기 중(3~6월), 2학기 수강생은 하계 방학(7~8월)·학기 중(9~12월)
 export const INSTITUTIONS = [
-  // 유형 1
+  // 유형 1-1 국내, 오프라인
   {
-    id: 'khu-iie', name: '경희대학교 국제교육원', region: '국내', location: '서울', type: '1', mode: 'offline', days: 'weekday',
+    id: 'khu-iie', name: '경희대학교 국제교육원', region: '국내', location: '서울', type: '1-1a', mode: 'offline', days: 'weekday',
     windows: [[1, 2], [4, 5], [7, 8], [10, 11]], method: '평일 3일 오프라인 참관',
   },
   {
-    id: 'honam', name: '호남대학교 한국어교육원', region: '국내', location: '광주광역시', type: '1', mode: 'offline', days: 'weekday',
+    id: 'honam', name: '호남대학교 한국어교육원', region: '국내', location: '광주광역시', type: '1-1a', mode: 'offline', days: 'weekday',
     windows: [[3, 4], [9, 10]], method: '평일 3일 오프라인 참관',
   },
   {
-    id: 'tongmyong', name: '동명대학교 부산국제대학 글로벌한국학과', region: '국내', location: '부산광역시', type: '1', mode: 'offline', days: 'weekday',
+    id: 'tongmyong', name: '동명대학교 부산국제대학 글로벌한국학과', region: '국내', location: '부산광역시', type: '1-1a', mode: 'offline', days: 'weekday',
     windows: [[3, 4], [9, 10]], method: '평일 3일 오프라인 참관',
   },
-  // 유형 1-1
+  // 유형 1-1 국내, 온오프라인
   {
-    id: 'khcu-center', name: '경희사이버대학교 한국어센터', region: '국내', location: '서울', type: '1-1', mode: 'mixed', days: 'weekend',
+    id: 'khcu-center', name: '경희사이버대학교 한국어센터', region: '국내', location: '서울', type: '1-1b', mode: 'mixed', days: 'weekend',
     windows: [[1, 2], [4, 5], [7, 8], [10, 11]], method: '토·일 2회 오프라인 참관 + 1회 온라인 참관',
     schedule: '토요일 4시간 + 일요일 2시간 + 온라인 3시간',
   },
   {
-    id: 'ammi', name: '암미다문화센터', region: '국내', location: '남양주시', type: '1-1', mode: 'mixed', days: 'weekend',
+    id: 'ammi', name: '암미다문화센터', region: '국내', location: '남양주시', type: '1-1b', mode: 'mixed', days: 'weekend',
     windows: [[3, 5], [9, 10]], method: '일요일 2회 오프라인 참관 + 1회 온라인 참관',
     schedule: '일요일 2회(회당 4시간) + 온라인 1시간',
   },
   {
-    id: 'jecheon', name: '제천폴리텍다솜고등학교', region: '국내', location: '제천시', type: '1-1', mode: 'mixed', days: 'weekday',
+    id: 'jecheon', name: '제천폴리텍다솜고등학교', region: '국내', location: '제천시', type: '1-1b', mode: 'mixed', days: 'weekday',
     windows: [[3, 4], [9, 10]], method: '평일 3일 오프라인 참관 + 1회 온라인 참관',
     schedule: '평일 오프라인 총 8시간 + 온라인 1시간',
   },
-  // 유형 1-2
+  // 유형 1-1 국외, 오프라인
   {
-    id: 'kasetsart', name: '태국 까셋삿대학교', region: '해외', location: '태국', type: '1-2', mode: 'offline', days: 'weekday',
+    id: 'kasetsart', name: '태국 까셋삿대학교', region: '해외', location: '태국', type: '1-1c', mode: 'offline', days: 'weekday',
     windows: [[1, 2], [9, 10]], method: '평일 3일 오프라인 참관',
     hideIn: ['1'], // 1학기 수강생에게는 보이지 않음 (다시 보이게 하려면 이 줄 삭제)
   },
   {
-    id: 'nus', name: '싱가포르 국립대학교(NUS)', region: '해외', location: '싱가포르', type: '1-2', mode: 'offline', days: 'weekday',
+    id: 'nus', name: '싱가포르 국립대학교(NUS)', region: '해외', location: '싱가포르', type: '1-1c', mode: 'offline', days: 'weekday',
     windows: [[3, 3], [9, 10]], method: '평일 3일 오프라인 참관',
   },
-  // 유형 2-1
+  // 유형 1-2 국외, 강의실습
   {
-    id: 'dalat', name: '베트남 예르생달랏대학교', region: '해외', location: '베트남 달랏', type: '2-1', mode: 'offline', days: 'weekday',
+    id: 'dalat', name: '베트남 예르생달랏대학교', region: '해외', location: '베트남 달랏', type: '1-2', mode: 'offline', days: 'weekday',
     windows: [[5, 5], [11, 11]], method: '평일 3일 오프라인 참관 + 1일 강의실습 (일주일 이상)',
     note: '현지 체류 일정은 협의할 수 있습니다.',
   },
@@ -116,19 +116,41 @@ export const getInstitution = (id) => INSTITUTIONS.find((i) => i.id === id);
 /** 이 학기('2027-1') 수강생에게 보여 줄 기관인지 (hideIn: ['1'] → 1학기에는 숨김) */
 export const shownIn = (inst, semesterId) => !(inst.hideIn || []).includes(String(semesterId).split('-')[1]);
 
-// 유형 이름과 할 일 (이름: '유형 1 (국내외 지정 기관)', 할 일: '강의참관 + 모의수업')
+// 유형 이름과 할 일
+// 내부 번호(1-1a, 1-1b, 1-1c)는 저장용이고, 학생에게는 name이 보입니다.
+//  1-1a 국내, 오프라인 / 1-1b 국내, 온오프라인 / 1-1c 국외, 오프라인 → 묶어서 '유형 1-1'
+//  (예전 번호: 1 → 1-1a, 1-1 → 1-1b, 1-2 → 1-1c, 2-1 → 1-2. store.js에서 자동으로 바꿈)
 export const TYPE_LABELS = {
-  1: { name: '유형 1 (국내 지정 기관 · 전면 오프라인)', work: '강의참관(전면 오프라인) + 모의수업' },
-  '1-1': { name: '유형 1-1 (국내 지정 기관 · 온라인 병행)', work: '강의참관(오프라인 + 온라인) + 모의수업' },
-  '1-2': { name: '유형 1-2 (국외 지정 기관 · 전면 오프라인)', work: '강의참관(전면 오프라인) + 모의수업' },
-  2: { name: '유형 2 (국내외 기관 직접 섭외)', work: '강의참관 + 강의실습' },
-  '2-1': { name: '유형 2-1 (해외 협약 대학)', work: '강의참관 + 강의실습' },
-  3: { name: '유형 3 (국외 기관 직접 섭외)', work: '강의참관 + 모의수업' },
+  '1-1a': { name: '유형 1-1 국내, 오프라인', short: '1-1 국내, 오프라인', work: '강의참관(전면 오프라인) + 모의수업' },
+  '1-1b': { name: '유형 1-1 국내, 온오프라인', short: '1-1 국내, 온오프라인', work: '강의참관(오프라인 + 온라인) + 모의수업' },
+  '1-1c': { name: '유형 1-1 국외, 오프라인', short: '1-1 국외, 오프라인', work: '강의참관(전면 오프라인) + 모의수업' },
+  '1-2': { name: '유형 1-2 국외, 강의실습', short: '1-2', work: '강의참관 + 강의실습' },
+  2: { name: '유형 2 (국내외 기관 직접 섭외)', short: '2', work: '강의참관 + 강의실습' },
+  3: { name: '유형 3 (국외 기관 직접 섭외)', short: '3', work: '강의참관 + 모의수업' },
+};
+
+// 유형 묶음 (유형 안내에서 제목으로 사용)
+export const TYPE_GROUPS = [
+  { id: '1-1', title: '유형 1-1', desc: '학과 협력 기관 · 강의참관 + 모의수업', types: ['1-1a', '1-1b', '1-1c'] },
+  { id: '1-2', title: '유형 1-2', desc: '학과 협력 기관 · 강의참관 + 강의실습', types: ['1-2'] },
+  { id: '2', title: '유형 2', desc: '직접 섭외 · 강의참관 + 강의실습', types: ['2'] },
+  { id: '3', title: '유형 3', desc: '직접 섭외(국외) · 강의참관 + 모의수업', types: ['3'] },
+];
+
+/** 유형 번호 목록 → 짧은 이름 ('1-1a','1-1b','1-1c','3' → '유형 1-1, 3') */
+export const typeListLabel = (ids) => {
+  const out = [];
+  for (const g of TYPE_GROUPS) {
+    const has = g.types.filter((t) => ids.includes(t));
+    if (!has.length) continue;
+    if (has.length === g.types.length) out.push(g.id);
+    else out.push(...has.map((t) => TYPE_LABELS[t].short));
+  }
+  return `유형 ${out.join(', ')}`;
 };
 
 const instOf = (typeId) => INSTITUTIONS.filter((i) => i.type === typeId);
 // 고른 기관(한 곳)이 이 유형의 기관이면 [id], 아니면 []
-const picked = (a, typeId) => [].concat(a.institutions || []).filter((id) => instOf(typeId).some((i) => i.id === id));
 
 // 추천 질문 (STEP 2)
 // - showIf: 특정 답변일 때만 문항 표시
@@ -304,111 +326,47 @@ export function recommend(a, currentId) {
 // activities: 유형 카드에 보여 줄 활동 구성
 // institutions: 지정 기관 (없으면 실습생이 직접 섭외)
 // match(answers) → { ok: true/false, reasons: [...] }
+const typeOf = (id, extra) => ({ id, name: TYPE_LABELS[id].name, summary: TYPE_LABELS[id].work, ...extra });
+
 export const PRACTICUM_TYPES = [
-  {
-    id: '1',
-    name: TYPE_LABELS['1'].name,
-    summary: TYPE_LABELS['1'].work,
-    description: '국내 현장 실습 기관에서 전면 오프라인으로 강의참관을 하고, 모의수업을 하는 유형입니다. 기관마다 참관 일정이 다릅니다.',
+  typeOf('1-1a', {
+    description: '학과 협력 기관(국내)에서 전면 오프라인으로 강의참관을 하고, 모의수업을 하는 유형입니다. 기관마다 참관 일정이 다릅니다.',
     cautions: ['반드시 현장 수업 참관 전체 일정에 참석해야 합니다.'],
-    activities: ['강의참관 (전면 오프라인)', '모의수업'],
-    institutions: instOf('1'),
-    match: (a) => {
-      const p = picked(a, '1');
-      return p.length
-        ? { ok: true, reasons: [`참관 가능 기관: ${p.map((id) => INSTITUTIONS.find((i) => i.id === id).name).join(', ')}`] }
-        : { ok: false, reasons: ['유형 1 지정 기관 중 방문할 수 있는 곳이 있어야 합니다'] };
-    },
-  },
-  {
-    id: '1-1',
-    name: TYPE_LABELS['1-1'].name,
-    summary: TYPE_LABELS['1-1'].work,
-    description: '국내 현장 실습 기관에서 강의참관을 하되 온라인 참관을 병행하고, 모의수업을 하는 유형입니다. 오프라인과 온라인을 합쳐 최소 9시간 이상 강의참관을 하며, 강의참관 지도(1시간 이상)는 9시간과 별도로 진행됩니다. 기관마다 참관 일정이 다릅니다.',
-    activities: ['강의참관 (오프라인 + 온라인 병행, 총 9시간)', '모의수업'],
-    institutions: instOf('1-1'),
-    match: (a) => {
-      const p = picked(a, '1-1');
-      const r = [];
-      if (!p.length) r.push('유형 1-1 지정 기관 중 방문할 수 있는 곳이 있어야 합니다');
-      return r.length
-        ? { ok: false, reasons: r }
-        : { ok: true, reasons: [`참관 가능 기관: ${p.map((id) => INSTITUTIONS.find((i) => i.id === id).name).join(', ')}`] };
-    },
-  },
-  {
-    id: '1-2',
-    name: TYPE_LABELS['1-2'].name,
-    summary: TYPE_LABELS['1-2'].work,
-    description: '국외 현장 실습 기관에서 전면 오프라인으로 강의참관을 하고, 모의수업을 하는 유형입니다. 기관마다 참관 일정이 다릅니다.',
-    activities: ['강의참관 (전면 오프라인)', '모의수업'],
-    institutions: instOf('1-2'),
-    match: (a) => {
-      const p = picked(a, '1-2');
-      return p.length ? { ok: true, reasons: [] } : { ok: false, reasons: ['유형 1-2 지정 기관 중 방문할 수 있는 곳이 있어야 합니다'] };
-    },
-  },
-  {
-    id: '2',
-    name: TYPE_LABELS['2'].name,
-    summary: TYPE_LABELS['2'].work,
-    description: '실습생이 국내 또는 해외의 기관을 직접 섭외하여 강의참관과 강의실습까지 하는 유형입니다. 일부 일정은 실습 기관의 일정을 따릅니다.',
-    cautions: [
-      '국립국어원의 한국어 교육경력 인정 기관이어야 합니다.',
-      '실습 기관에 자격을 갖춘 실습 지도자가 있는 경우에만 선택할 수 있습니다. 실습 지도자가 없으면 유형 3으로 신청합니다.',
-    ],
-    activities: ['강의참관', '강의실습'],
-    institutions: null,
-    match: (a) => {
-      const r = [];
-      if (!['secured', 'can'].includes(a.org)) r.push('실습 기관을 직접 섭외해야 합니다');
-      else if (a.teachAtOrg === 'no') r.push('강의참관만 가능하면 유형 3에 해당합니다');
-      if (r.length) return { ok: false, reasons: r };
-      return {
-        ok: true,
-        reasons: ['기관 섭외 가능, 강의실습까지 가능'],
-      };
-    },
-  },
-  {
-    id: '2-1',
-    name: TYPE_LABELS['2-1'].name,
-    summary: TYPE_LABELS['2-1'].work,
-    description: '해외 협약 대학(베트남 예르생달랏대학교)에서 강의참관과 강의실습을 모두 하는 유형입니다. 일정은 현지 학사 일정을 따릅니다.',
+    institutions: instOf('1-1a'),
+  }),
+  typeOf('1-1b', {
+    description: '학과 협력 기관(국내)에서 오프라인과 온라인 참관을 병행하고, 모의수업을 하는 유형입니다. 오프라인과 온라인을 합쳐 최소 9시간 이상 강의참관을 하며, 강의참관 지도(1시간 이상)는 9시간과 별도로 진행됩니다. 기관마다 참관 일정이 다릅니다.',
+    institutions: instOf('1-1b'),
+  }),
+  typeOf('1-1c', {
+    description: '학과 협력 기관(국외)에서 전면 오프라인으로 강의참관을 하고, 모의수업을 하는 유형입니다. 기관마다 참관 일정이 다릅니다.',
+    institutions: instOf('1-1c'),
+  }),
+  typeOf('1-2', {
+    description: '학과 협력 해외 대학(베트남 예르생달랏대학교)에서 강의참관과 강의실습을 모두 하는 유형입니다. 일정은 현지 학사 일정을 따릅니다.',
     cautions: [
       '교통비(항공), 숙박비, 식비 등의 비용은 개인이 부담해야 합니다.',
       '현지 대학 사정에 따라 온라인 참관으로 바뀔 수 있습니다.',
       '선착순 10명까지 신청할 수 있습니다.',
     ],
-    activities: ['강의참관', '강의실습'],
-    institutions: instOf('2-1'),
-    match: (a) => {
-      const ok = picked(a, '2-1').length > 0;
-      return { ok, reasons: [ok ? '예르생달랏대학교 방문 가능' : '예르생달랏대학교를 방문할 수 있어야 합니다'] };
-    },
-  },
-  {
-    id: '3',
-    name: TYPE_LABELS['3'].name,
-    summary: TYPE_LABELS['3'].work,
+    institutions: instOf('1-2'),
+  }),
+  typeOf('2', {
+    description: '실습생이 국내 또는 해외의 기관을 직접 섭외하여 강의참관과 강의실습까지 하는 유형입니다. 일부 일정은 실습 기관의 일정을 따릅니다.',
+    cautions: [
+      '국립국어원의 한국어 교육경력 인정 기관이어야 합니다.',
+      '실습 기관에 자격을 갖춘 실습 지도자가 있는 경우에만 선택할 수 있습니다. 실습 지도자가 없으면 유형 3으로 신청합니다.',
+    ],
+    institutions: null,
+  }),
+  typeOf('3', {
     description: '실습생이 국외의 기관을 직접 섭외하여 강의참관만 하고, 모의수업을 하는 유형입니다. (유형 2와 달리 강의실습 대신 모의수업을 합니다.)',
     cautions: [
-      '국외 기관만 해당합니다. 국내 기관에서 강의참관만 할 수 있다면 학과 협력 기관(유형 1·1-1)을 선택하세요.',
+      '국외 기관만 해당합니다. 국내 기관에서 강의참관만 할 수 있다면 학과 협력 기관(유형 1-1 국내)을 선택하세요.',
       '국립국어원의 한국어 교육경력 인정 기관이어야 합니다.',
     ],
-    activities: ['강의참관', '모의수업'],
     institutions: null,
-    match: (a) => {
-      const r = [];
-      if (!['secured', 'can'].includes(a.org)) r.push('실습 기관을 직접 섭외해야 합니다');
-      else if (a.teachAtOrg === 'yes') r.push('강의실습까지 할 수 있으면 유형 2에 해당합니다');
-      if (r.length) return { ok: false, reasons: r };
-      return {
-        ok: true,
-        reasons: ['기관 섭외 가능, 강의참관만 가능'],
-      };
-    },
-  },
+  }),
 ];
 
 // 유형 진단 단계의 성격 안내 (진단 화면 상단)

@@ -1,5 +1,5 @@
 // 실습 유형 안내: 접어 두었다가 누르면 유형별 설명이 펼쳐짐 (STEP 2·3에서 사용)
-import { PRACTICUM_TYPES, TYPE_GUIDE_INTRO, GLOSSARY, APPLICATION_NOTICE, SELF_APPLY_STEPS, SELF_APPLY_NOTE, OVERSEAS_SITES } from '../data/types.js';
+import { PRACTICUM_TYPES, TYPE_GROUPS, TYPE_GUIDE_INTRO, GLOSSARY, APPLICATION_NOTICE, SELF_APPLY_STEPS, SELF_APPLY_NOTE, OVERSEAS_SITES } from '../data/types.js';
 import { esc } from '../utils.js';
 
 /** withGlossary: 용어 정의도 함께 보여 줄지 (STEP 2) */
@@ -15,15 +15,23 @@ export function typeGuideHTML({ withGlossary = false } = {}) {
         : ''
     }
     <p class="notice tiny">${esc(TYPE_GUIDE_INTRO)}</p>
-    <dl class="type-list">
-      ${PRACTICUM_TYPES.map(
-        (t) => `<dt>${esc(t.name)} <span class="muted">${esc(t.summary)}</span></dt>
-        <dd>${esc(t.description)}
-          ${cautionsHTML(t)}
-          <div class="tiny">기관: ${t.institutions ? (t.institutions.length ? t.institutions.map((i) => esc(i.name) + (i.hideIn?.includes('1') ? ' (2학기만)' : '')).join(', ') : '추후 안내') : '실습생이 직접 섭외'}</div>
-        </dd>`
-      ).join('')}
-    </dl>
+    ${TYPE_GROUPS.map((g) => {
+      const items = g.types.map((id) => PRACTICUM_TYPES.find((t) => t.id === id));
+      const one = items.length === 1;
+      return `<div class="type-group">
+        ${one ? '' : `<h4 class="type-group-title">${esc(g.title)} <span class="muted">${esc(g.desc)}</span></h4>`}
+        <dl class="type-list${one ? '' : ' nested'}">
+        ${items
+          .map(
+            (t) => `<dt>${esc(t.name)} <span class="muted">${esc(t.summary)}</span></dt>
+          <dd>${esc(t.description)}
+            ${cautionsHTML(t)}
+            <div class="tiny">기관: ${t.institutions ? (t.institutions.length ? t.institutions.map((i) => esc(i.name) + (i.hideIn?.includes('1') ? ' (2학기만)' : '')).join(', ') : '추후 안내') : '실습생이 직접 섭외'}</div>
+          </dd>`
+          )
+          .join('')}
+        </dl></div>`;
+    }).join('')}
   </details>`;
 }
 

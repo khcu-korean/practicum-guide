@@ -59,7 +59,7 @@ function resultHTML(a) {
         <li>유형 2: 실습 기관에 자격을 갖춘 실습 지도자가 있고 강의실습까지 할 수 있어야 합니다.</li>
         <li>유형 3: 국외 기관에서 강의참관을 하는 경우만 해당합니다.</li>
       </ul>
-      <p class="tiny">국내에서 강의참관만 한다면 <b>학과 협력 기관(유형 1·1-1)</b>에서 실습하세요.</p>
+      <p class="tiny">국내에서 강의참관만 한다면 <b>학과 협력 기관(유형 1-1 국내)</b>에서 실습하세요.</p>
       <button type="button" class="btn primary big" data-to-partner>학과 협력 기관으로 추천 받기 ↑</button>`;
   } else if (r.matches.length) {
     ok = true;

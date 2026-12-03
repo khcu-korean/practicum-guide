@@ -31,7 +31,7 @@ let data = emptyData();
 const listeners = new Set();
 
 function emptyData() {
-  return { currentSemesterId: CONFIG.currentSemesterId, semesters: {} };
+  return { currentSemesterId: CONFIG.currentSemesterId, semesters: {}, typeScheme: 2 };
 }
 
 // ---------------- 초기화 ----------------
@@ -56,15 +56,27 @@ export async function initStore() {
   await loadData();
 }
 
+// 유형 번호 체계 변경 (2026. 12.): 예전 번호로 저장된 기록을 새 번호로 바꿈
+const OLD_TYPE = { 1: '1-1a', '1-1': '1-1b', '1-2': '1-1c', '2-1': '1-2' };
+function migrate(d) {
+  if (!d || d.typeScheme === 2) return d;
+  for (const s of Object.values(d.semesters || {})) {
+    if (s.typeId && OLD_TYPE[s.typeId]) s.typeId = OLD_TYPE[s.typeId];
+    if (Array.isArray(s.diagnosis?.recommended)) s.diagnosis.recommended = s.diagnosis.recommended.map((t) => OLD_TYPE[t] || t);
+  }
+  d.typeScheme = 2;
+  return d;
+}
+
 async function loadData() {
   if (user && supabase) {
     const { data: row } = await supabase.from('user_data').select('data').eq('user_id', user.id).maybeSingle();
-    data = row?.data || emptyData();
+    data = migrate(row?.data || emptyData());
     // 로그인 전 자격진단 결과가 있으면 이어 붙이기
     mergeGuestData();
   } else {
     const key = user ? user.email : GUEST;
-    data = JSON.parse(localStorage.getItem(LS_DATA(key)) || 'null') || emptyData();
+    data = migrate(JSON.parse(localStorage.getItem(LS_DATA(key)) || 'null') || emptyData());
     if (user) mergeGuestData();
   }
 }
@@ -131,7 +143,7 @@ export function exportCode() {
 export function importCode(code) {
   const obj = JSON.parse(decodeURIComponent(escape(atob(code.trim()))));
   if (!obj || typeof obj !== 'object' || !obj.semesters) throw new Error('올바른 기록 코드가 아닙니다.');
-  data = obj;
+  data = migrate(obj);
   save();
   emit();
 }

@@ -37,7 +37,7 @@ const TEACHING_PLAN_NOTE = '교안은 실습 기관의 실습 지도자에게 �
 const ORG_PLAN_NOTE =
   '실습 기관의 강의참관·강의실습 일정에 맞춰 작성합니다. LMS의 리포트 제출 기한이 지났다면 조교에게 제출합니다.';
 const SEMINAR_NOTE = '세미나 날짜는 반마다 다릅니다. 반별 공지를 확인하고 날짜를 직접 입력하세요.';
-const MOCK_BLOCK = '기한 안에 하지 않으면 모의수업에 참가할 수 없습니다. (유형 1·1-1·1-2·3)';
+const MOCK_BLOCK = '기한 안에 하지 않으면 모의수업에 참가할 수 없습니다. (유형 1-1·3)';
 
 // 날짜 표기: { week: n, day: 'mon'~'sun' } = 개강 n주차 요일 (2027-1 기준 2026-2 일정에서 환산, 검토 전)
 export const TASKS = {
@@ -52,7 +52,7 @@ export const TASKS = {
       submit: { method: '오리엔테이션 참가', where: '학과 공지 확인', deadlineText: '2월 중 (날짜는 추후 공지)' },
     }),
   },
-  // 유형 1-1 중 경희사이버대학교 한국어센터에서 참관하는 실습생만
+  // 유형 1-1 국내, 온오프라인 중 경희사이버대학교 한국어센터에서 참관하는 실습생만
   'center-orientation': {
     title: '기관 소개 및 강의참관 온라인 오리엔테이션 참여',
     onlyInstitution: 'khcu-center',
@@ -123,10 +123,10 @@ export const TASKS = {
     guide: guide('배정된 현장 실습 기관에서 한국어 강의를 참관합니다. 기관별 자세한 일정은 강의실 공지 사항으로 안내합니다.', {
       important: [
         '기관에서 정한 현장 참관 비용을 따로 내야 합니다.',
-        '정해진 현장 강의참관을 하지 않으면(결석, 일부만 참관 등) 실습 조건을 충족하지 못해 모의수업에 참가할 수 없습니다. (유형 1·1-1·1-2·3)',
+        '정해진 현장 강의참관을 하지 않으면(결석, 일부만 참관 등) 실습 조건을 충족하지 못해 모의수업에 참가할 수 없습니다. (유형 1-1·3)',
         '기타 기관에서 참관하는 경우 기관 교육과정을 따르며, 지도교수와 반드시 미리 논의해야 합니다.',
       ],
-      submit: { method: '현장 강의참관', where: '배정된 실습 기관', deadlineText: '기관 일정에 따름 (유형 1·1-1·1-2·3은 모의수업 전까지)' },
+      submit: { method: '현장 강의참관', where: '배정된 실습 기관', deadlineText: '기관 일정에 따름 (유형 1-1·3은 모의수업 전까지)' },
     }),
   },
   'site-observe-log': {
@@ -136,11 +136,11 @@ export const TASKS = {
     guide: guide('현장 실습 기관에서 강의를 참관한 뒤 실습 일지와 참관 일지를 작성하여 제출합니다.', {
       important: [MOCK_BLOCK],
       templates: [{ name: '실습 일지·참관 일지 양식', url: '' }],
-      submit: { method: '실습 일지·참관 일지 제출', where: 'LMS 리포트 게시판', deadlineText: '참관 후 (유형 1·1-1·1-2·3은 모의수업 전까지)' },
+      submit: { method: '실습 일지·참관 일지 제출', where: 'LMS 리포트 게시판', deadlineText: '참관 후 (유형 1-1·3은 모의수업 전까지)' },
     }),
   },
 
-  // ---------------- 유형 1 · 1-1 · 1-2 · 3 ----------------
+  // ---------------- 유형 1-1 · 3 (모의수업) ----------------
   plan: {
     title: '실습계획서 제출',
     start: { week: 2, day: 'wed' },
@@ -256,7 +256,7 @@ export const TASKS = {
     }),
   },
 
-  // ---------------- 유형 2 · 2-1 ----------------
+  // ---------------- 유형 1-2 · 2 (강의실습) ----------------
   'plan-org': {
     title: '실습계획서 제출',
     due: null,
@@ -273,7 +273,7 @@ export const TASKS = {
       submit: { method: '실습계획서 제출', where: 'LMS 리포트 게시판 (기한이 지났다면 조교에게 제출)', deadlineText: '개별 공지 예정 (실습 기관 일정에 따름)' },
     }),
   },
-  // 유형 2·2-1 교안: 모두 실습 기관의 실습 지도자에게 제출
+  // 유형 1-2·2 교안: 모두 실습 기관의 실습 지도자에게 제출
   'org-draft-plan': {
     title: '초벌 교안 제출',
     due: null,
@@ -337,7 +337,7 @@ export const TASKS = {
     }),
   },
 
-  // ---------------- 유형 2 ----------------
+  // ---------------- 유형 2 · 3 (직접 섭외 신청) ----------------
   'org-find': {
     shiftMonths: true, // 2학기에는 글 속의 달을 6개월 뒤로 (예: 2월 → 8월)
     title: '실습 기관 섭외 (실습 허가 받기)',
@@ -390,13 +390,13 @@ export const TASKS = {
       submit: { method: '결과 확인', where: '학부 통보', deadlineText: '2월 첫째 주' },
     }),
   },
-  // 유형 2·2-1: 학기 말 증빙서류
+  // 유형 1-2·2: 학기 말 증빙서류
   evidence: {
     title: '현장 수업 참관·강의실습 증빙서류 제출',
     due: null,
     dueText: '학기 말 (반별 공지 확인)',
     schedule: 'course',
-    guide: guide('학기 말에 9시간 이상의 현장 수업 참관과 1회 이상의 강의실습을 진행했다는 증빙서류를 제출합니다. (유형 2, 유형 2-1)', {
+    guide: guide('학기 말에 9시간 이상의 현장 수업 참관과 1회 이상의 강의실습을 진행했다는 증빙서류를 제출합니다. (유형 1-2, 유형 2)', {
       submit: { method: '증빙서류 제출', where: '반별 공지 확인', deadlineText: '학기 말' },
     }),
   },
@@ -438,9 +438,9 @@ const SEQ_MOCK = [
 const ORG_APPLY = ['org-find', 'org-apply', 'org-confirm', 'org-approval'];
 
 export const SEQUENCES = {
-  1: SEQ_MOCK,
-  '1-1': ['orientation', 'center-orientation', ...SEQ_MOCK.slice(1)],
-  '1-2': SEQ_MOCK,
+  '1-1a': SEQ_MOCK,
+  '1-1b': ['orientation', 'center-orientation', ...SEQ_MOCK.slice(1)],
+  '1-1c': SEQ_MOCK,
   3: ['orientation', ...ORG_APPLY, ...SEQ_MOCK.slice(1)],
   2: [
     'orientation',
@@ -461,7 +461,7 @@ export const SEQUENCES = {
     'evidence',
     'result-report',
   ],
-  '2-1': [
+  '1-2': [
     'orientation',
     'seminar-1',
     'seminar-2',
@@ -513,5 +513,5 @@ export const tasksForType = (typeId, instId) =>
     .map((id, i) => ({ id, step: i + 1, ...TASKS[id] }));
 
 /** 이 과업을 하는 유형 목록 */
-export const ALL_TYPE_IDS = ['1', '1-1', '1-2', '2', '2-1', '3'];
+export const ALL_TYPE_IDS = ['1-1a', '1-1b', '1-1c', '1-2', '2', '3'];
 export const typesOfTask = (id) => ALL_TYPE_IDS.filter((t) => SEQUENCES[t]?.includes(id));
