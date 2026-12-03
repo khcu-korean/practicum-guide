@@ -5,8 +5,8 @@ import { esc } from '../utils.js';
 /** withGlossary: 용어 정의도 함께 보여 줄지 (STEP 2) */
 export function typeGuideHTML({ withGlossary = false } = {}) {
   return `
-  <details class="card soft type-guide">
-    <summary><b>${withGlossary ? '용어와 실습 유형 안내' : '실습 유형 안내'}</b> <span class="tiny muted">눌러서 펼치기</span></summary>
+  <details class="card soft type-guide has-hint">
+    <summary><b>${withGlossary ? '용어와 실습 유형 안내' : '실습 유형 안내'}</b> <span class="open-hint"><span class="when-closed">눌러서 펼치기 ▾</span><span class="when-open">접기 ▴</span></span></summary>
     ${
       withGlossary
         ? `<h3 class="guide-sub">알아 두면 좋은 용어</h3>

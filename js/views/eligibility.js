@@ -18,6 +18,8 @@ const firstTerm = (c) => (c.terms?.[0] ? c.terms[0] : '9-9');
 
 // 이수 상태: 0 미이수, 1 수강 중, 2 이수 (예전 체크 기록은 '이수'로 바꿔 읽음)
 const STATUS = ['미이수', '수강 중', '이수'];
+// 학점 옆에 과목 수 함께 표시 (모든 과목 3학점): 6 → '6학점(2과목)'
+const cr = (n) => `${n}학점(${Math.round(n / 3)}과목)`;
 function statusMap(input) {
   const st = { ...(input.status || {}) };
   (input.courses || []).forEach((id) => {
@@ -94,7 +96,7 @@ function practicumHTML(r) {
       .join('');
     todo.push(`${names} 합산 <b>${lack}학점</b>(${Math.ceil(lack / 3)}과목)이 더 필요합니다.<div class="sub">들을 수 있는 과목:</div>${options}`);
   }
-  p.minChecks.filter((m) => !m.ok).forEach((m) => todo.push(`${m.no}영역을 최소 <b>${E.practicum.minCreditsPerArea}학점</b> 이수해야 합니다.`));
+  p.minChecks.filter((m) => !m.ok).forEach((m) => todo.push(`${m.no}영역을 최소 <b>${cr(E.practicum.minCreditsPerArea)}</b> 이수해야 합니다.`));
   p.others.filter((o) => !o.ok).forEach((o) => todo.push(esc(o.help)));
 
   return `
@@ -107,7 +109,7 @@ function practicumHTML(r) {
     )}
     <table class="result">
       <tr><th>${names} 합산</th><td>${p.combined.count} / ${p.combined.courses}과목${plus(p.combined.count, pp.combined.count, '과목')}<br/><span class="muted">${p.combined.earned} / ${p.combined.required}학점</span></td><td>${mark(p.combined.ok)}</td></tr>
-      ${p.minChecks.map((m, i) => `<tr><th>${m.no}영역 최소</th><td>${m.earned} / ${E.practicum.minCreditsPerArea}학점${plus(m.earned, pp.minChecks[i].earned, '학점')}</td><td>${mark(m.ok)}</td></tr>`).join('')}
+      ${p.minChecks.map((m, i) => `<tr><th>${m.no}영역 최소</th><td>${m.earned} / ${cr(E.practicum.minCreditsPerArea)}${plus(m.earned, pp.minChecks[i].earned, '학점')}</td><td>${mark(m.ok)}</td></tr>`).join('')}
       ${p.others.map((o) => `<tr><th colspan="2">${esc(o.label.replace(/인가요\?$/, ''))}</th><td>${mark(o.ok)}</td></tr>`).join('')}
     </table>
     ${todo.length ? `<h3>이렇게 준비하세요</h3><ul class="bullets">${todo.map((t) => `<li>${t}</li>`).join('')}</ul>` : ''}
@@ -124,7 +126,7 @@ function certHTML(r) {
       return verdictHTML(
         all ? 'ok' : allProg ? 'warn' : 'no',
         all ? '모든 영역의 필수 이수 학점을 채웠어요' : allProg ? '지금 수강 중인 과목을 모두 이수하면 모든 영역을 채워요' : `${E.areas.length - r.certMet}개 영역이 남았어요`,
-        `이수 ${r.totalEarned}학점${r.prog.totalEarned > r.totalEarned ? ` (수강 중 포함 ${r.prog.totalEarned}학점)` : ''} · 자격 기준 ${r.certTotal}학점`
+        `이수 ${cr(r.totalEarned)}${r.prog.totalEarned > r.totalEarned ? ` (수강 중 포함 ${cr(r.prog.totalEarned)})` : ''} · 자격 기준 ${cr(r.certTotal)}`
       );
     })()}
     <div class="areas">
@@ -137,15 +139,29 @@ function certHTML(r) {
           return `<div class="area ${ok ? 'ok' : ''}">
             <span class="label">${a.no}영역</span>
             <span class="aname">${esc(a.name)}</span>
-            <span class="num">${a.earned}<small> / ${a.certReq}학점</small></span>
+            <span class="num">${a.earned}<small> / ${cr(a.certReq)}</small></span>
             <div class="bar dual"><span class="p" style="width:${ppct}%"></span><span style="width:${pct}%"></span></div>
-            ${ok ? '<span class="badge badge-done">충족</span>' : pg >= a.certReq ? '<span class="badge badge-tbd">수강 중 포함 시 충족</span>' : `<span class="badge badge-soon">${a.certReq - a.earned}학점 부족</span>`}
+            ${ok ? '<span class="badge badge-done">충족</span>' : pg >= a.certReq ? '<span class="badge badge-tbd">수강 중 포함 시 충족</span>' : `<span class="badge badge-soon">${cr(a.certReq - a.earned)} 부족</span>`}
           </div>`;
         })
         .join('')}
     </div>
     <p class="tiny muted">자격증은 졸업 후 국립국어원 심사로 받습니다. 영역마다 따로 채워야 하며, 한 영역의 남는 학점으로 다른 영역을 채울 수 없습니다.</p>
   </section>`;
+}
+
+/** 영역 제목 옆: 현재 이수 학점과 자격 기준 충족 여부 */
+function areaStatusHTML(r, area) {
+  if (!r.track) return '';
+  const a = r.areas.find((x) => x.id === area.id);
+  const pg = r.prog.areas.find((x) => x.id === area.id).earned;
+  const ok = a.earned >= a.certReq;
+  const badge = ok
+    ? '<span class="badge badge-done">충족</span>'
+    : pg >= a.certReq
+      ? '<span class="badge badge-tbd">수강 중 포함 시 충족</span>'
+      : '<span class="badge badge-over">미충족</span>';
+  return `<span class="area-status">이수 ${cr(a.earned)}${pg > a.earned ? ` <span class="prog">(수강 중 포함 ${cr(pg)})</span>` : ''} ${badge}</span>`;
 }
 
 function stickyHTML(r) {
@@ -175,13 +191,13 @@ export default {
     <h1 class="page-title">STEP 1. <span class="nowrap">&lt;한국어교육현장실습&gt;</span> 수강 자격 자기점검</h1>
     <p class="muted">과목마다 미이수·수강 중·이수를 고르면, 아래에 <b>실습 수강 자격</b>과 <b>한국어교원 자격 영역별 이수 현황</b> 진단 결과가 나옵니다.</p>
     <p class="notice tiny">${esc(E.basisNote)}</p>
-    <details class="card soft">
-      <summary><b>수강 자격 기준과 근거</b></summary>
+    <details class="card soft has-hint">
+      <summary><b>수강 자격 기준과 근거</b> <span class="open-hint"><span class="when-closed">눌러서 펼치기 ▾</span><span class="when-open">접기 ▴</span></span></summary>
       <table class="result">
         <tr><th>공통</th><td>전체 이수 학점 105학점 이상</td></tr>
         <tr><th>주전공·복수전공 (2급)</th><td>직전 학기까지 1영역·3영역 합산 8과목(24학점) 이상 이수</td></tr>
         <tr><th>부전공 (3급)</th><td>직전 학기까지 1영역·3영역 합산 4과목(12학점) 이상 이수</td></tr>
-        <tr><th>영역별 최소</th><td>1영역, 3영역 모두 최소 3학점 이상 이수</td></tr>
+        <tr><th>영역별 최소</th><td>1영역, 3영역 모두 최소 3학점(1과목) 이상 이수</td></tr>
       </table>
       <div class="tiny muted basis">
         <p>근거:</p>
@@ -212,7 +228,8 @@ export default {
           (a) => `
         <section class="card area-card">
           <h2 class="area-head"><span class="area-no">${a.no}영역</span> ${esc(a.name)}
-            <small>${track ? `자격 기준 ${a.cert[track.id]}학점` : `자격 기준 2급 ${a.cert.major}학점 · 3급 ${a.cert.minor}학점`}${E.practicum.combinedAreaIds.includes(a.id) ? ' · 실습 수강 자격에 포함' : ''}</small></h2>
+            <small>${track ? `자격 기준 ${cr(a.cert[track.id])}` : `자격 기준 2급 ${cr(a.cert.major)} · 3급 ${cr(a.cert.minor)}`}${E.practicum.combinedAreaIds.includes(a.id) ? ' · 실습 수강 자격에 포함' : ''}</small>
+            ${areaStatusHTML(r, a)}</h2>
           <div class="course-list">
             ${[...a.courses]
               .sort((x, y) => firstTerm(x).localeCompare(firstTerm(y)))

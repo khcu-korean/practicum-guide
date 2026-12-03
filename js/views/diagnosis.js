@@ -1,4 +1,4 @@
-// STEP 2. 실습 유형 추천: 질문에 답하면 맞는 유형과 협력 기관을 추천
+// STEP 2. 실습 유형 추천: 질문에 답하면 맞는 유형과 협약 기관을 추천
 import { DIAGNOSIS_QUESTIONS as Q, PRACTICUM_TYPES, DIAGNOSIS_INTRO, recommend, getType, VACATION_NOTE, takeHalf, SEASON_LABEL, seasonOf, ATTR_LABELS, windowsIn, monthsFor, fmtWindows } from '../data/types.js';
 import { sem, update, semesterId } from '../store.js';
 import { esc, toast } from '../utils.js';
@@ -59,13 +59,13 @@ function resultHTML(a) {
         <li>유형 2: 실습 기관에 자격을 갖춘 실습 지도자가 있고 강의실습까지 할 수 있어야 합니다.</li>
         <li>유형 3: 국외 기관에서 강의참관을 하는 경우만 해당합니다.</li>
       </ul>
-      <p class="tiny">국내에서 강의참관만 한다면 <b>학과 협력 기관(유형 1-1 국내)</b>에서 실습하세요.</p>
-      <button type="button" class="btn primary big" data-to-partner>학과 협력 기관으로 추천 받기 ↑</button>`;
+      <p class="tiny">국내에서 강의참관만 한다면 <b>학과 협약 기관(유형 1-1 국내)</b>에서 실습하세요.</p>
+      <button type="button" class="btn primary big" data-to-partner>학과 협약 기관으로 추천 받기 ↑</button>`;
   } else if (r.matches.length) {
     ok = true;
     // 기관을 유형별로 묶어서 보여 줌
     const groups = PRACTICUM_TYPES.filter((t) => r.matches.some((i) => i.type === t.id));
-    body = `<p>조건에 맞는 협력 기관이 <b>${r.matches.length}곳</b> 있어요. 기관 정보를 비교해 보고 신청할 곳을 정하세요.</p>
+    body = `<p>조건에 맞는 협약 기관이 <b>${r.matches.length}곳</b> 있어요. 기관 정보를 비교해 보고 신청할 곳을 정하세요.</p>
       ${groups
         .map(
           (t) => `<div class="type-card">${typeHead(t)}
@@ -73,7 +73,7 @@ function resultHTML(a) {
         )
         .join('')}`;
   } else {
-    body = `<p class="notice">입력한 조건에 모두 맞는 협력 기관이 없습니다.</p>
+    body = `<p class="notice">입력한 조건에 모두 맞는 협약 기관이 없습니다.</p>
       ${
         r.relax.length
           ? `<p class="tiny">조건을 하나 바꾸면 이런 결과가 있어요.</p><ul class="bullets tiny">${r.relax
@@ -86,7 +86,7 @@ function resultHTML(a) {
   }
   const notes = [];
   if (a.timing === 'vacation') notes.push(`<b>방학 중 강의참관</b>: ${esc(VACATION_NOTE[takeHalf(a)])}`);
-  if (r.target.fallback && r.kind !== 'self' && a.timing !== 'vacation') notes.push(`${a.take}학기 협력 기관과 일정은 아직 정해지지 않았습니다. 아래는 ${esc(getSemester(r.target.id).label)} 기준 정보이니 참고만 하세요.`);
+  if (r.target.fallback && r.kind !== 'self' && a.timing !== 'vacation') notes.push(`${a.take}학기 협약 기관과 일정은 아직 정해지지 않았습니다. 아래는 ${esc(getSemester(r.target.id).label)} 기준 정보이니 참고만 하세요.`);
   return `
   <section class="card">
     <h2>추천 결과</h2>
@@ -110,7 +110,7 @@ export default {
     const a = s.diagnosis?.answers || {};
     return `
     <h1 class="page-title">STEP 2. 실습 유형 추천받기</h1>
-    <p class="muted">몇 가지 질문에 답하면 나의 여건에 맞는 실습 유형과 협력 기관을 추천해 드려요.</p>
+    <p class="muted">몇 가지 질문에 답하면 나의 여건에 맞는 실습 유형과 협약 기관을 추천해 드려요.</p>
     <p class="notice tiny">${esc(DIAGNOSIS_INTRO)}</p>
     ${typeGuideHTML({ withGlossary: true })}
     <form id="diagForm" class="stack">
@@ -136,7 +136,7 @@ export default {
       const a = read();
       root.querySelector('#questions').innerHTML = Q.map((q) => questionHTML(q, a)).join('');
     });
-    // 직접 섭외 국내·참관만 → 첫 문항을 '학과 협력 기관'으로 바꾸고 이어지는 질문으로 이동
+    // 직접 섭외 국내·참관만 → 첫 문항을 '학과 협약 기관'으로 바꾸고 이어지는 질문으로 이동
     root.addEventListener('click', (e) => {
       if (!e.target.closest('[data-to-partner]')) return;
       const no = form.querySelector('input[name="self"][value="no"]');
