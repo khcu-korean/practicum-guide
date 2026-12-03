@@ -1,5 +1,5 @@
 // 홈: 앱 소개 + 메뉴 바둑판 (진행 상황과 관계없이 항상 같은 화면)
-import { CONFIG } from '../config.js';
+import { CONFIG, isServerMode } from '../config.js';
 import { MENUS } from '../steps.js';
 import { esc } from '../utils.js';
 
@@ -42,6 +42,7 @@ export default {
           </a>`
         )
         .join('')}
-    </nav>`;
+    </nav>
+    ${isServerMode() ? '' : '<p class="privacy-note">🔒 입력한 내용은 이 기기에만 저장되며 학교로 전송되지 않습니다.</p>'}`;
   },
 };
