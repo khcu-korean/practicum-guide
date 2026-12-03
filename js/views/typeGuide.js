@@ -5,8 +5,8 @@ import { esc } from '../utils.js';
 const typeById = (id) => PRACTICUM_TYPES.find((t) => t.id === id);
 
 /** 유형 하나의 본문: 참관 방식, 설명, 유의 사항, 기관 */
-const typeBody = (t) => `
-  <p class="tg-work">${esc(t.summary)}</p>
+const typeBody = (t, showWork = false) => `
+  ${showWork ? `<p class="tg-work">${esc(t.summary)}</p>` : ''}
   <p class="tg-desc">${esc(t.description)}</p>
   ${cautionsHTML(t)}
   <p class="tg-inst">기관: ${t.institutions ? (t.institutions.length ? t.institutions.map((i) => esc(i.name) + (i.hideIn?.includes('1') ? ' (2학기만)' : '')).join(', ') : '추후 안내') : '실습생이 직접 섭외'}</p>`;
@@ -16,7 +16,8 @@ function nodeHTML(n, level) {
   const head = `<div class="tg-head tg-l${level}"><b>${esc(n.title)}</b> <span>${esc(n.desc)}</span></div>`;
   let body = '';
   if (n.children) body = n.children.map((c) => nodeHTML(c, level + 1)).join('');
-  else if (n.types.length === 1) body = typeBody(typeById(n.types[0]));
+  // 유형 2·3처럼 제목에 활동이 없는 경우에만 참관 방식 줄을 보여 줌
+  else if (n.types.length === 1) body = typeBody(typeById(n.types[0]), level === 1);
   else
     body = n.types
       .map((id) => `<div class="tg-item"><div class="tg-head tg-l${level + 1}"><b>${esc(TYPE_LABELS[id].sub)}</b></div>${typeBody(typeById(id))}</div>`)
