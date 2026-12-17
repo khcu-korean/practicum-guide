@@ -33,7 +33,7 @@ export const COMMON_GUIDE_NOTES = [
   '일정은 상황에 따라 바뀔 수 있습니다. 바뀐 일정은 공지 사항에 따로 안내하니 자주 확인하세요.',
 ];
 
-const TEACHING_PLAN_NOTE = '교안은 실습 기관의 실습 지도자에게 제출하고 지도를 받습니다.';
+const TEACHING_PLAN_NOTE = '교안은 실습 기관의 현장 실습 담당자에게 제출하고 지도를 받습니다.';
 const ORG_PLAN_NOTE =
   '실습 기관의 강의참관·강의실습 일정에 맞춰 작성합니다. LMS의 리포트 제출 기한이 지났다면 조교에게 제출합니다.';
 const SEMINAR_NOTE = '세미나 날짜는 반마다 다릅니다. 반별 공지를 확인하고 날짜를 직접 입력하세요.';
@@ -273,17 +273,17 @@ export const TASKS = {
       submit: { method: '실습계획서 제출', where: 'LMS 리포트 게시판 (기한이 지났다면 조교에게 제출)', deadlineText: '개별 공지 예정 (실습 기관 일정에 따름)' },
     }),
   },
-  // 유형 1-2·2 교안: 모두 실습 기관의 실습 지도자에게 제출
+  // 유형 1-2·2 교안: 모두 실습 기관의 현장 실습 담당자에게 제출
   'org-draft-plan': {
     title: '초벌 교안 제출',
     due: null,
     dueText: '실습 기관 일정에 따름',
     schedule: 'institution',
-    note: '실습 지도자에게 제출',
-    guide: guide('강의실습을 위한 한 차시 수업 교안의 초안을 작성하여 실습 기관의 실습 지도자에게 제출합니다.', {
+    note: '현장 실습 담당자에게 제출',
+    guide: guide('강의실습을 위한 한 차시 수업 교안의 초안을 작성하여 실습 기관의 현장 실습 담당자에게 제출합니다.', {
       important: [TEACHING_PLAN_NOTE, '교안은 실습 기관에서 사용하는 교재와 한 차시 기준에 맞게 작성합니다.'],
       templates: [{ name: '교안 양식', url: '' }],
-      submit: { method: '교안 제출', where: '실습 기관의 실습 지도자', deadlineText: '실습 기관 일정에 따름' },
+      submit: { method: '교안 제출', where: '실습 기관의 현장 실습 담당자', deadlineText: '실습 기관 일정에 따름' },
     }),
   },
   'org-revise-1': {
@@ -291,11 +291,11 @@ export const TASKS = {
     due: null,
     dueText: '실습 기관 일정에 따름',
     schedule: 'institution',
-    note: '실습 지도자에게 제출',
-    guide: guide('실습 지도자의 지도 내용을 반영하여 교안을 수정·보완해 제출합니다.', {
+    note: '현장 실습 담당자에게 제출',
+    guide: guide('현장 실습 담당자의 지도 내용을 반영하여 교안을 수정·보완해 제출합니다.', {
       important: [TEACHING_PLAN_NOTE],
       templates: [{ name: '교안 양식', url: '' }],
-      submit: { method: '교안 제출', where: '실습 기관의 실습 지도자', deadlineText: '실습 기관 일정에 따름' },
+      submit: { method: '교안 제출', where: '실습 기관의 현장 실습 담당자', deadlineText: '실습 기관 일정에 따름' },
     }),
   },
   'org-revise-2': {
@@ -303,11 +303,11 @@ export const TASKS = {
     due: null,
     dueText: '실습 기관 일정에 따름',
     schedule: 'institution',
-    note: '실습 지도자에게 제출',
-    guide: guide('실습 지도자의 지도 내용을 다시 반영하여 강의실습에 사용할 교안을 완성해 제출합니다.', {
+    note: '현장 실습 담당자에게 제출',
+    guide: guide('현장 실습 담당자의 지도 내용을 다시 반영하여 강의실습에 사용할 교안을 완성해 제출합니다.', {
       important: [TEACHING_PLAN_NOTE, '2차 수정 교안으로 강의실습을 진행하므로 수정과 보완을 충실히 하세요.'],
       templates: [{ name: '교안 양식', url: '' }],
-      submit: { method: '교안 제출', where: '실습 기관의 실습 지도자', deadlineText: '실습 기관 일정에 따름 (강의실습 전)' },
+      submit: { method: '교안 제출', where: '실습 기관의 현장 실습 담당자', deadlineText: '실습 기관 일정에 따름 (강의실습 전)' },
     }),
   },
   'org-final-plan': {
@@ -315,15 +315,15 @@ export const TASKS = {
     due: null,
     dueText: '실습 기관 일정에 따름',
     schedule: 'institution',
-    note: '실습 지도자에게 제출',
-    guide: guide('강의실습 후 실습 지도자의 피드백 및 평가를 반영하여 최종 교안을 작성합니다.', {
+    note: '현장 실습 담당자에게 제출',
+    guide: guide('강의실습 후 현장 실습 담당자의 피드백 및 평가를 반영하여 최종 교안을 작성합니다.', {
       important: [
         TEACHING_PLAN_NOTE,
         '반드시 ‘자기성찰’을 포함하여 작성합니다.',
-        '자기성찰에서는 실습계획서의 목표 달성 정도, 실습 지도자 피드백의 반영과 수정 과정, 실습 전 과정과 앞으로의 계획을 돌아봅니다. (자세한 항목은 양식 참고)',
+        '자기성찰에서는 실습계획서의 목표 달성 정도, 현장 실습 담당자 피드백의 반영과 수정 과정, 실습 전 과정과 앞으로의 계획을 돌아봅니다. (자세한 항목은 양식 참고)',
       ],
       templates: [{ name: '최종 교안 양식 (자기성찰 포함)', url: '' }],
-      submit: { method: '최종 교안(자기성찰 포함) 제출', where: '실습 기관의 실습 지도자', deadlineText: '실습 기관 일정에 따름 (강의실습 후)' },
+      submit: { method: '최종 교안(자기성찰 포함) 제출', where: '실습 기관의 현장 실습 담당자', deadlineText: '실습 기관 일정에 따름 (강의실습 후)' },
     }),
   },
   teaching: {
@@ -348,7 +348,7 @@ export const TASKS = {
     guide: guide('실습생이 직접 현지 실습 기관에 연락하여 실습 허가를 받습니다.', {
       important: [
         '국립국어원의 한국어 교육경력 인정 기관에서만 실습할 수 있습니다.',
-        '유형 2: 실습 기관에 자격을 갖춘 실습 지도자가 있고, 강의참관뿐 아니라 한 차시 강의실습까지 할 수 있어야 합니다. 실습 지도자가 없으면 유형 3으로 신청합니다.',
+        '유형 2: 실습 기관에 자격을 갖춘 현장 실습 담당자가 있고, 강의참관뿐 아니라 한 차시 강의실습까지 할 수 있어야 합니다. 현장 실습 담당자가 없으면 유형 3으로 신청합니다.',
         '유형 3: 국외 한국어 교육기관에서 강의참관을 합니다.',
         '해외 한국어 교육기관 찾기: 세종학당재단 홈페이지(https://www.ksif.or.kr/ste/ksf/hkd/lochkd.do?menuNo=20101800), 국립국어원 한국어교원 홈페이지 경력기관 게시판(https://kteacher.korean.go.kr/career/list), 스터디코리안 한글학교 정보(https://study.korean.net/servlet/action.kei.HsiAction?p_menuCd=m40261&p_year_id=2025)',
       ],
